@@ -33,9 +33,9 @@ REQUIRE_FASTF1_ACCURATE_LAPS = True
 
 PROJECT_DIR = Path(__file__).resolve().parent
 CACHE_DIR = PROJECT_DIR / "cache"
-RAW_DIR = PROJECT_DIR / "raw"
-PROCESSED_DIR = PROJECT_DIR / "processed"
-REPORT_DIR = PROJECT_DIR / "results"
+RAW_DIR = PROJECT_DIR / "data" / "raw"
+PROCESSED_DIR = PROJECT_DIR / "data" / "processed"
+REPORT_DIR = PROJECT_DIR / "data" / "results"
 
 for directory in (CACHE_DIR, RAW_DIR, PROCESSED_DIR, REPORT_DIR):
     directory.mkdir(parents=True, exist_ok=True)
