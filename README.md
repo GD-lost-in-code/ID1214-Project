@@ -1,6 +1,7 @@
 # ID1214-Project
 
 ### Suggested project structure/architecture
+```
 src/
 │
 ├── main.py
@@ -32,3 +33,4 @@ src/
 ├── cache/
 │
 └── requirements.txt
+```
