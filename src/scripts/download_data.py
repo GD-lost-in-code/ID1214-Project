@@ -78,14 +78,18 @@ def add_metadata(df: pd.DataFrame, metadata: dict[str, Any]) -> pd.DataFrame:
         result.insert(0, key, value)
     return result
 
-def keep_boolean_true(series: pd.Series) -> pd.Series:
-    """Identify values that explicitly represent True."""
-    return (
-        series.astype("string")
-        .str.strip()
-        .str.lower()
-        .isin(["true", "1", "yes"])
-    )
+def parse_boolean(value: Any) -> bool | None:
+    """Convert common boolean representations; return None if unrecognised."""
+    if pd.isna(value):
+        return None
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower()
+    if text in {"true", "1", "yes", "y"}:
+        return True
+    if text in {"false", "0", "no", "n"}:
+        return False
+    return None
 
 def classify_session_weather(raw_weather_df: pd.DataFrame) -> tuple[str, str, int, bool | None]:
     """Classify the whole session as DRY, RAIN or UNKNOWN.
